@@ -206,3 +206,35 @@ h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4.5vw, 4.3rem); line-height: 1.0
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Deepen the botanical colors and progressively reveal the vine with page scroll. */
+body {
+  position: relative;
+  isolation: isolate;
+  background-image: none;
+}
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 480'%3E%3Cg fill='%23798a6b' fill-opacity='.16' stroke='%234d604b' stroke-opacity='.32' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M320 490 C260 420 340 350 280 280 S330 130 250 35' fill='none' stroke-width='2'/%3E%3Cpath d='M284 285 C238 277 211 244 222 211 C253 216 280 245 284 285Z'/%3E%3Cpath d='M283 283 C256 258 238 234 222 211 M268 269l-27-5 M254 252l-19-3 M242 235l-12-2' fill='none'/%3E%3Cpath d='M290 350 C326 317 359 316 380 342 C360 367 326 377 290 350Z'/%3E%3Cpath d='M292 350 C325 346 352 341 380 342 M318 347l10-17 M339 345l10-17 M357 343l9-13' fill='none'/%3E%3Cpath d='M286 420 C239 420 211 447 218 480 C251 480 279 456 286 420Z'/%3E%3Cpath d='M285 421 C258 443 237 462 218 480 M263 440l-20-2 M245 457l-15-1' fill='none'/%3E%3Cpath d='M264 106 C222 100 194 71 207 40 C237 44 260 70 264 106Z'/%3E%3Cpath d='M263 105 C238 81 220 60 207 40 M247 90l-23-4 M231 73l-16-3 M218 57l-8-2' fill='none'/%3E%3Cpath d='M270 187 C304 153 339 151 360 176 C340 202 305 212 270 187Z'/%3E%3Cpath d='M272 187 C305 182 333 178 360 176 M299 183l10-17 M320 180l10-17 M340 178l9-13' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 480px;
+  background-repeat: repeat;
+}
+@supports (animation-timeline: scroll()) {
+  body::before {
+    clip-path: inset(0 0 100% 0);
+    animation: unfold-vine 1s linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+  }
+  @keyframes unfold-vine {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { clip-path: none; animation: none; }
+}
