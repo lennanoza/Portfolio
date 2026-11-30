@@ -2,7 +2,7 @@
   color-scheme: light;
   --ink: #1d2526;
   --muted: #737c79;
-  --paper: #f7f6f1;
+  --paper: #fbf8ef;
   --line: #deded6;
   --orange: #e87955;
   --blue: #a9c5d0;
@@ -14,7 +14,11 @@
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 480'%3E%3Cg fill='%239eac53' fill-opacity='.12' stroke='%2359652e' stroke-opacity='.22' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M320 490 C260 420 340 350 280 280 S330 130 250 35' fill='none' stroke-width='2'/%3E%3Cpath d='M284 285 C238 277 211 244 222 211 C253 216 280 245 284 285Z'/%3E%3Cpath d='M283 283 C256 258 238 234 222 211 M268 269l-27-5 M254 252l-19-3 M242 235l-12-2' fill='none'/%3E%3Cpath d='M290 350 C326 317 359 316 380 342 C360 367 326 377 290 350Z'/%3E%3Cpath d='M292 350 C325 346 352 341 380 342 M318 347l10-17 M339 345l10-17 M357 343l9-13' fill='none'/%3E%3Cpath d='M286 420 C239 420 211 447 218 480 C251 480 279 456 286 420Z'/%3E%3Cpath d='M285 421 C258 443 237 462 218 480 M263 440l-20-2 M245 457l-15-1' fill='none'/%3E%3Cpath d='M264 106 C222 100 194 71 207 40 C237 44 260 70 264 106Z'/%3E%3Cpath d='M263 105 C238 81 220 60 207 40 M247 90l-23-4 M231 73l-16-3 M218 57l-8-2' fill='none'/%3E%3Cpath d='M270 187 C304 153 339 151 360 176 C340 202 305 212 270 187Z'/%3E%3Cpath d='M272 187 C305 182 333 178 360 176 M299 183l10-17 M320 180l10-17 M340 178l9-13' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 480px;
+  background-repeat: repeat;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -144,7 +148,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4.5vw, 4.3rem); line-height: 1.0
 .about-inner > .eyebrow { grid-column: 1 / -1; }
 .about-copy h2 { max-width: 670px; margin-bottom: 25px; }
 .about-copy p { max-width: 540px; color: #5d6663; font-size: .98rem; line-height: 1.8; margin-bottom: 25px; }
-.about-stamp { width: 112px; height: 112px; align-self: end; justify-self: end; border: 1px solid #95a08c; border-radius: 50%; display: grid; place-content: center; text-align: center; font: .6rem/1.5 var(--mono); letter-spacing: .06em; transform: rotate(-12deg); }
+.about-stamp { width: 112px; height: 112px; align-self: end; justify-self: end; border: 1px solid #95a08c; border-radius: 50%; display: grid; place-content: center; text-align: center; font: .6rem/1.5 var(--mono); }
 .about-stamp span { font-size: 1.2rem; }
 .contact-section { padding-top: 122px; padding-bottom: 130px; }
 .contact-section .eyebrow { margin-bottom: 28px; }
